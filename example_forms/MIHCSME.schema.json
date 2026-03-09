@@ -1,7 +1,7 @@
 {
   "$id": "https://example.org/schemas/lei_mihcsme",
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "title": "MIHCSME Template for High Throughput Screening (HTS)",
+  "title": "LEI-MIHCSME_userTemplate_v3",
   "version": "3",
   "type": "object",
   "required": [
@@ -11,11 +11,11 @@
     "assay_conditions"
   ],
   "properties": {
-    "template_info_text": {
+    "Template Information": {
       "type": "string",
-      "title": "",
-      "description": "Fixed template info (not entered by the user).",
-      "default": "Template Version: LEI-MIHCSME_userTemplate_v3\nGenerated: Jan-20-2023\nCreated by: RH"
+      "default": "Template Version: LEI-MIHCSME_userTemplate_v3\\nGenerated: Jan-20-2023\\nCreated by: RH".
+      "readOnly": true,
+      "format": "textarea"
     },
     "investigation_information": {
       "$ref": "#/definitions/InvestigationInformationModule"
@@ -108,27 +108,6 @@
             "null"
           ],
           "description": "EU/NWO/consortium ID – Examples: EuTOX"
-        },
-        "InvestigationInformation_Investigation_Title": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "High level concept to link related studies. Could be the main hypothesis/question you want to investigate as part of your research. Could be a chapter/thesis of your work."
-        },
-        "InvestigationInformation_Investigation_internal_ID": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Corresponding internal ID for your investigation."
-        },
-        "InvestigationInformation_Investigation_description": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Short description for your investigation."
         }
       }
     },
@@ -237,68 +216,59 @@
             "string",
             "null"
           ],
-          "description": "Any experimental conditions some cells were grown under as part of the study enter the information here e.g. different environmental stress conditions, or mutant background compared to wild type."
+          "description": "Any experimental conditions some cells were grown or treated before experiment; list conditions with comma."
         },
         "Library_Quality_Control_Description": {
           "type": [
             "string",
             "null"
           ],
-          "description": "A brief description of the kind of quality control measures that were taken."
+          "description": "A brief description of the kind of quality control performed on your library"
         },
-        "Protocols_HCS_library_protocol": {
+        "Library_Quality_Control_Result": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Quality control result information"
+        },
+        "Library_Reference_Publication": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "If library is described in publication add here reference"
+        },
+        "Library_Library_URL": {
           "type": [
             "string",
             "null"
           ],
           "format": "uri",
-          "description": "Url/doi protocols.io or ELN associated url. At least SOP/protocol filename"
+          "description": "URL to library publication, reference or provider"
         },
-        "Protocols_growth_protocol": {
+        "Library_Library_description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Library description, eg. chemical library of 10.000 kinase inhibitors"
+        },
+        "Study_Study_External_URL": {
           "type": [
             "string",
             "null"
           ],
           "format": "uri",
-          "description": "Url/doi protocols.io or ELN associated url. At least SOP/protocol filename"
+          "description": "ELN or any other external url link to this study."
         },
-        "Protocols_treatment_protocol": {
+        "Study_Study_data_URL": {
           "type": [
             "string",
             "null"
           ],
           "format": "uri",
-          "description": "Url/doi protocols.io or ELN associated url. At least SOP/protocol filename"
-        },
-        "Protocols_HCS_data_analysis_protocol": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "uri",
-          "description": "Url/doi protocols.io or ELN associated url. At least SOP/protocol filename"
-        },
-        "Plate_Plate_type": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Example: uclear"
-        },
-        "Plate_Plate_type_Manufacturer": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Example: Greiner Bio-One"
-        },
-        "Plate_Plate_type_Catalog_number": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 0,
-          "description": "Example:781081"
+          "description": "OMERO url link to this study."
         }
       }
     },
@@ -345,20 +315,12 @@
           "description": "Total number of plates, n-plates"
         },
         "Assay_Assay_Technology_Type": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Imaging method, Fbbi terms.",
-          "$ref": "#/definitions/FBBIImagingMethods"
+          "$ref": "#/definitions/FBBIImagingMethods",
+          "description": "Imaging method, Fbbi terms."
         },
         "Assay_Assay_Type": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "List of options: sub types of HCS e.g. Gene Knock down, RNAi, compount,  EFO terms",
-          "$ref": "#/definitions/EFOAssayTypes"
+          "$ref": "#/definitions/EFOAssayTypes",
+          "description": "List of options: sub types of HCS e.g. Gene Knock down, RNAi, compount,  EFO terms"
         },
         "Assay_Assay_External_URL": {
           "type": [
@@ -381,29 +343,27 @@
             "string",
             "null"
           ],
-          "format": "uri",
-          "description": "Url to protocols.io or protocols in ELN, at least protocol file name or free text description of imaging protocol"
+          "description": "Url to protocols.io or protocols in ELN, at least one protocol should be described"
         },
         "AssayComponent_Sample_preparation_protocol": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Sample preparation method (Formaldahude (PFA) fixed tissue, Live cells, unfixed tissue). FBbi terms"
+          "description": "Sample preparation method (Formaldahude (PFA) fixation / live cell imaging / staining etc."
         },
         "Biosample_Cell_lines_storage_location": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Storage location according to Database used or at least location e.g. Example -150 liquid N2 tank 4th floor GE4.xx"
+          "description": "Storage location according to Database used or other info"
         },
         "Biosample_Cell_lines_clone_number": {
           "type": [
-            "integer",
+            "string",
             "null"
           ],
-          "minimum": 0,
           "description": "Storage location DB info"
         },
         "Biosample_Cell_lines_Passage_number": {
@@ -412,7 +372,7 @@
             "null"
           ],
           "minimum": 0,
-          "description": "Passage number of your cells. In case different passage number is used for the replicates, please indicate it in Comment_users."
+          "description": "Passage number of your cells. In case different passage numbers used, indicate in this field by list separated with comma."
         },
         "ImageData_Image_number_of_pixelsX": {
           "type": [
@@ -436,7 +396,7 @@
             "null"
           ],
           "minimum": 0,
-          "description": "Indicate number z stacks in image, single image is z=1"
+          "description": "Indicate number z stacks in image, single image has z stack as 1"
         },
         "ImageData_Image_number_of_channels": {
           "type": [
@@ -444,7 +404,7 @@
             "null"
           ],
           "minimum": 0,
-          "description": "Indicate number of channels in your image, single channel image c=1, including your TD channel"
+          "description": "Indicate number of channels in your image, single image has 1 channel"
         },
         "ImageData_Image_number_of_timepoints": {
           "type": [
@@ -462,132 +422,311 @@
           "minimum": 0,
           "description": "Number of fields, numeric value"
         },
-        "ImageAcquisition_Microscope_id": {
+        "ImageData_Image_bit_depth": {
           "type": [
-            "string",
+            "integer",
             "null"
           ],
-          "format": "uri",
-          "description": "Url to micrometa app file link or other url describing your microscope. At least Microscope name."
+          "minimum": 0,
+          "description": "Image Bit depth, typically 16"
         },
-        "Specimen_Channel_Transmission_id": {
+        "ImageData_Image_objective_magnification": {
           "type": [
-            "string",
+            "integer",
             "null"
           ],
-          "description": "Channel id is dependent on different machines, first or last.  If No transmission is acquired state NA"
+          "minimum": 0,
+          "description": "Objective magnification (e.g. 10, 20, 40, 60)"
         },
-        "Specimen_Channel_1_visualization_method": {
+        "ImageData_Image_objective_NA": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Visualization method (example: Hoechst staining )"
+          "description": "Objective numerical aperture, numeric value"
         },
-        "Specimen_Channel_1_entity": {
+        "ImageData_Image_pixel_size_x_um": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Entity visualized (example: DNA )"
+          "description": "Pixel size x (um)"
         },
-        "Specimen_Channel_1_label": {
+        "ImageData_Image_pixel_size_y_um": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Label used for entity (example:Nuclei) Best practice to use similar label as your CP-pipeline"
+          "description": "Pixel size y (um)"
         },
-        "Specimen_Channel_1_id": {
+        "ImageData_Image_pixel_size_z_um": {
           "type": [
             "string",
             "null"
           ],
-          "description": "sequential id of channel order in your image"
+          "description": "Pixel size z (um)"
         },
-        "Specimen_Channel_2_visualization_method": {
+        "ImageData_Image_format": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Visualization method (example: GFP )"
+          "description": "OMERO format name or original image format"
         },
-        "Specimen_Channel_2_entity": {
+        "ImageData_Image_channel_names": {
           "type": [
-            "string",
+            "array",
             "null"
           ],
-          "description": "Entity visualized (example: MAP1LC3B )"
+          "items": {
+            "type": "string"
+          },
+          "description": "Channel names, list separated by comma"
         },
-        "Specimen_Channel_2_label": {
+        "ImageData_Image_channel_wavelengths_nm": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Label used for entity (example:GFP-LC3) Best practice to use similar label as your CP-pipeline"
+          "description": "Channel wavelengths in nm. If multiple channels used: list values separated by comma"
         },
-        "Specimen_Channel_2_id": {
+        "ImageData_Image_exposure_time_ms": {
           "type": [
             "string",
             "null"
           ],
-          "description": "sequential id of channel order in your image"
+          "description": "Exposure time in ms. If multiple channels used: list values separated by comma"
         },
-        "Specimen_Channel_3_visualization_method": {
+        "ImageData_Image_laser_power": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Visualization method (example: PI staining )"
+          "description": "Laser power. If multiple channels used: list values separated by comma"
         },
-        "Specimen_Channel_3_entity": {
+        "ImageData_Image_acquisition_software": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Entity visualized (example: Death cell DNA )"
+          "description": "Acquisition software and version"
         },
-        "Specimen_Channel_3_label": {
+        "ImageData_Image_microscope_name": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Label used for entity (example:PI) Best practice to use similar label as your CP-pipeline"
+          "description": "Microscope name (e.g. Opera Phenix, InCell 6000)"
         },
-        "Specimen_Channel_3_id": {
+        "ImageData_Image_microscope_manufacturer": {
           "type": [
             "string",
             "null"
           ],
-          "description": "sequential id of channel order in your image"
+          "description": "Microscope manufacturer"
         },
-        "Specimen_Channel_4_visualization_method": {
+        "ImageData_Image_microscope_model": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Visualization method (example: Apoptotic marker Annexin V staining )"
+          "description": "Microscope model"
         },
-        "Specimen_Channel_4_entity": {
+        "ImageData_Image_microscope_serial_number": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Entity visualized (example: Apoptotic cells )"
+          "description": "Microscope serial number"
         },
-        "Specimen_Channel_4_label": {
+        "ImageData_Image_microscope_firmware_version": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Label used for entity (example:Annexin-V) Best practice to use similar label as your CP-pipeline"
+          "description": "Firmware version"
         },
-        "Specimen_Channel_4_id": {
+        "ImageData_Image_camera_name": {
           "type": [
             "string",
             "null"
           ],
-          "description": "sequential id of channel order in your image"
+          "description": "Camera name"
+        },
+        "ImageData_Image_camera_manufacturer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Camera manufacturer"
+        },
+        "ImageData_Image_camera_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Camera model"
+        },
+        "ImageData_Image_camera_serial_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Camera serial number"
+        },
+        "ImageData_Image_camera_firmware_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Camera firmware version"
+        },
+        "ImageData_Image_illumination_source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Illumination source"
+        },
+        "ImageData_Image_illumination_source_manufacturer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Illumination source manufacturer"
+        },
+        "ImageData_Image_illumination_source_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Illumination source model"
+        },
+        "ImageData_Image_illumination_source_serial_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Illumination source serial number"
+        },
+        "ImageData_Image_illumination_source_firmware_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Illumination source firmware version"
+        },
+        "ImageData_Image_filter_set": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Filter set"
+        },
+        "ImageData_Image_filter_set_manufacturer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Filter set manufacturer"
+        },
+        "ImageData_Image_filter_set_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Filter set model"
+        },
+        "ImageData_Image_filter_set_serial_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Filter set serial number"
+        },
+        "ImageData_Image_filter_set_firmware_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Filter set firmware version"
+        },
+        "ImageData_Image_stage_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stage name"
+        },
+        "ImageData_Image_stage_manufacturer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stage manufacturer"
+        },
+        "ImageData_Image_stage_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stage model"
+        },
+        "ImageData_Image_stage_serial_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stage serial number"
+        },
+        "ImageData_Image_stage_firmware_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Stage firmware version"
+        },
+        "ImageData_Image_environmental_control": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Environmental control used in imaging"
+        },
+        "ImageData_Image_environmental_control_manufacturer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Environmental control manufacturer"
+        },
+        "ImageData_Image_environmental_control_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Environmental control model"
+        },
+        "ImageData_Image_environmental_control_serial_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Environmental control serial number"
+        },
+        "ImageData_Image_environmental_control_firmware_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Environmental control firmware version"
+        },
+        "ImageData_Image_Visualization_Method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Visualization method, Fbbi terms."
         }
       }
     },
@@ -672,47 +811,44 @@
         "light microscopy",
         "bright-field microscopy",
         "dark-field microscopy",
-        "evanescent wave scattering",
-        "differential interference contrast microscopy",
-        "fluorescence microscopy",
-        "confocal microscopy",
-        "single-spot confocal microscopy",
-        "spinning disk confocal microscopy",
-        "slit-scan confocal microscopy",
-        "array-scan confocal microscopy",
-        "multi-photon microscopy",
-        "two-photon laser scanning microscopy",
-        "FLIP",
-        "FRAP",
-        "FRET",
-        "FLIM",
-        "SPIM",
-        "fluorescence polarization microscopy",
-        "evanescent wave microscopy",
         "phase contrast microscopy",
-        "polarization microscopy",
-        "orientation-independent polarization microscopy",
-        "time lapse microscopy",
-        "CARS",
-        "OCT",
+        "holographic microscopy",
+        "differential interference contrast microscopy",
+        "light-sheet microscopy",
+        "confocal microscopy",
+        "fluorescence microscopy",
+        "wide-field fluorescence microscopy",
+        "spectral fluorescence microscopy",
+        "two-photon microscopy",
+        "super-resolution microscopy",
+        "structured illumination microscopy",
+        "stimulated emission depletion microscopy",
+        "single molecule localization microscopy",
+        "total internal reflection fluorescence microscopy",
+        "correlative light and electron microscopy",
         "electron microscopy",
-        "scanning electron microscopy (SEM)",
-        "secondary_electron imaging",
-        "back-scattered_electron imaging",
-        "serial block face SEM (SBFSEM)",
-        "focussed ion beam scanning electron microscopy (FIB-SEM)",
-        "transmission electron microscopy (TEM)",
-        "high-voltage electron microscopy (HVEM)",
-        "intermediate voltage electron microacopy (IVEM)",
-        "scanning-transmission electron microscopy",
-        "EELS imaging",
-        "EDAX imaging",
-        "scanning probe microscopy",
+        "transmission electron microscopy",
+        "scanning electron microscopy",
+        "scanning transmission electron microscopy",
+        "cryo electron microscopy",
         "atomic force microscopy",
-        "scanning tunneling microscopy",
-        "nearfield scanning optical microscopy (ANSOM)",
-        "ANSOM",
-        "X-ray microscopy"
+        "scanning probe microscopy",
+        "x-ray microscopy",
+        "optical coherence tomography",
+        "micro-computed tomography",
+        "magnetic resonance imaging",
+        "computed tomography",
+        "ultrasound imaging",
+        "photoacoustic imaging",
+        "mass spectrometry imaging",
+        "imaging flow cytometry",
+        "flow cytometry",
+        "high-content screening",
+        "high content screen",
+        "high content analysis of cells",
+        "high content analysis of cells by morphological and physical properties",
+        "high content analysis of cells by molecular content",
+        "other type used, described in Assay Description"
       ]
     },
     "FBBIVisualizationMethods": {
@@ -725,15 +861,15 @@
         "[32]P",
         "[33]P",
         "[35]S",
-        "4',6-diamidino-2-phenylindole (DAPI)",
-        "5-SFX fluorescein RNA fill",
-        "7-amino-actinomycin D",
-        "AceFP",
-        "acid phosphatase",
-        "acridine homodimer",
-        "acridine orange",
-        "affinity for specific proteins",
+        "[90]Y",
+        "[99m]Tc",
+        "Alexa Fluor 350",
+        "Alexa Fluor 405",
+        "Alexa Fluor 430",
         "Alexa Fluor 488",
+        "Alexa Fluor 500",
+        "Alexa Fluor 514",
+        "Alexa Fluor 532",
         "Alexa Fluor 546",
         "Alexa Fluor 555",
         "Alexa Fluor 568",
@@ -741,254 +877,291 @@
         "Alexa Fluor 610",
         "Alexa Fluor 633",
         "Alexa Fluor 647",
-        "alkaline phosphatase",
-        "alpha-bungarotoxin",
-        "AmCyanFP",
-        "aminomethylcoumarin",
-        "antibody",
-        "AQ143",
-        "Arachis hypogaea (PNA)",
-        "AsRed2FP",
-        "aurothioglucose",
-        "Azami GreenFP",
-        "AzuriteFP",
-        "batrachatoxin",
-        "beta-galactosidase",
-        "beta-glucuronidase",
-        "biotin",
-        "biotin ethylenediamine fill",
-        "Blue fluorescent protein from Aequorea victoria",
-        "Blue fluorescent proteins from Anthozoa",
-        "botulinum toxin",
-        "bsDronpa",
-        "c-MYC peptide tag",
-        "Cascade blue",
-        "cationic colloidal gold",
-        "CeruleanFP",
-        "cholera toxin B",
-        "CitrineFP",
-        "CMX rosamine (Mitotracker Red)",
-        "cobalt fill",
-        "conconavalin A",
-        "CopGFP",
-        "copper salt",
-        "cresyl fast violet",
-        "Cy2",
-        "Cy3",
-        "Cy5",
-        "Cyan fluorescent protein from Aequorea",
-        "Cyan fluorescent proteins from Anthozoa",
-        "CyPet",
-        "Dendra2FP",
-        "dEOSFP",
-        "DiA",
-        "DiD",
-        "DiI",
-        "DiIC16",
-        "DiO",
-        "DiOC6 (3,3'-dihexyloxacarbocyanine iodide)",
-        "DiR",
-        "DNA probe",
-        "Dronpa",
-        "Dronpa-3",
-        "DsRed",
-        "DsRed-ES FP",
-        "DsRed-Express2FP",
-        "DsRed-ExpressFP",
-        "DsRed-MaxFP",
-        "DsRed-monomerFP",
-        "DsRed2FP",
-        "dTomatoFP",
-        "E2GFP",
-        "EBFP",
-        "ECFP",
-        "EGFP",
-        "electron dense label",
-        "electron-dense stain",
-        "EmeraldFP",
-        "enzyme label",
-        "eosin",
-        "eqFP611",
-        "esterase",
-        "ethidium bromide",
-        "EYFP",
-        "Far-red fluorescent proteins from Anthozoa",
-        "Fast-FT",
-        "FLAG peptide tag",
-        "fluor conjugated actin fill",
-        "fluor conjugated tubulin fill",
-        "fluor labeled protein fill",
-        "fluor labeled RNA fill",
-        "Fluorescein (FITC)",
-        "fluorescent dextran fill",
-        "fluorescent label",
-        "fluorescent protein derived from Aequorea victoria",
-        "fluorescent protein derived from Anthozoa",
-        "fluorescent protein derived from Arabidopsis",
-        "fluorescent protein tag",
-        "fluorescent protein timer",
-        "fuchsin",
-        "genetically encoded biotin tag",
-        "genetically encoded enzyme",
-        "genetically encoded tag",
-        "giemsa",
-        "glucose oxidase",
-        "gold",
-        "Green fluorescent protein from Aequorea",
-        "Green fluorescent proteins from Anthozoa",
-        "HA peptide tag",
-        "HcRed-tandemFP",
-        "HcRed1FP",
-        "Helix pomatia agglutinin",
-        "hematoxylin",
-        "Hoechst 33258",
-        "Hoechst 33342",
-        "horseradish peroxidase",
-        "intracellular filling",
-        "IrisFP",
-        "JRedFP",
-        "KaedeFP",
-        "KatushkaFP",
-        "KFP1",
-        "Kusabira OrangeFP",
-        "Kusabira OrangeFP2",
-        "labeled primary antibody",
-        "lead salt",
-        "lectin",
-        "lucifer yellow",
-        "macromolecular probe",
-        "mAppleFP",
-        "mCherryFP",
-        "mCyFP",
-        "Medium-FT",
-        "membrane impermeant probe",
-        "membrane-permeant probe",
-        "mEOS2FP",
-        "metabolically incorporated radioisotope",
-        "methyl green",
-        "methyl violet",
-        "methylene blue",
-        "miniSOG",
-        "miscellaneous fill",
-        "mKate2FP",
-        "mKateFP",
-        "mKikGR",
-        "molybdenum compound",
-        "mOrange2FP",
-        "mOrangeFP",
-        "mPlumFP",
-        "mRasberryFP",
-        "mRFP1",
-        "mRubyFP",
-        "mStrawberryFP",
-        "mTagBFP",
-        "mTFP0.7",
-        "mTFP1",
-        "mWasabiFP",
-        "negative staining",
-        "Nile blue A",
-        "Nile red",
-        "nitro blue tetrazolium chloride",
-        "non-immunological protein probe",
-        "non-specific protein affinity",
-        "nuclear fast red",
-        "optical highlighter",
-        "optically-dense stain",
-        "Orange fluorescent proteins from Anthozoa",
-        "orcein",
-        "organelle-specific probe",
-        "osmium tetroxide",
-        "other negative stain",
-        "other radioisotope",
-        "PA-CFP",
-        "PA-GFP",
-        "PA-mCherry1FP",
-        "PA-mRFP",
-        "PadronFP",
-        "peptide-nucleic acid probe",
-        "phalloidin",
-        "Phamret",
-        "Phaseolus vulgaris lectin PHA-L)",
-        "PhiYFP",
-        "photoactivatable fluorescent protein",
-        "photoconvertible fluorescent protein",
-        "photoconvertible/photoswitchable fluorescent protein",
-        "photoswitchable fluorescent protein",
-        "phototropin 2",
-        "potassium permanganate",
-        "primary antibody plus labeled secondary antibody",
-        "probe for endoplasmic reticulum",
-        "probe for Golgi",
-        "probe for lipid",
-        "probe for lysosomes",
-        "probe for mitochondria",
-        "probe for protein",
-        "probes for nucleic acid",
-        "propidium iodide",
-        "pyronine",
-        "Red fluorescent proteins from Anthozoa",
-        "Rhodamine",
-        "rhodamine 123",
-        "rhodamine B",
-        "RNA probe",
-        "rsCherryFP",
-        "rsCherryRevFP",
-        "rsFastLimeFP",
-        "SCFP",
-        "sequence-specific nucleic acid probe",
-        "shadowing and plating",
-        "silver-intensified cobalt fill",
-        "SiriusFP",
-        "Slow-FT",
-        "small genetically encoded tag",
-        "small-molecule probe",
-        "soybean agglutinin",
-        "stain with broad specificity",
-        "SuperfolderFP",
-        "SYFP",
-        "SYTO Blue",
-        "SYTO Green",
-        "SYTO Orange",
-        "SYTO Red",
-        "SYTOX Green",
-        "T-SapphireFP",
-        "TagCFP",
-        "TagGFP",
-        "TagGFP2",
-        "TagRFP",
-        "TagRFP-T",
-        "TagYFP",
-        "taxol",
-        "tdKatuskaFP",
-        "tdRFP611",
-        "tdRFP639",
-        "tdTomatoFP",
-        "tetracysteine tag",
-        "Tetramethyl rhodamine (TRITC)",
-        "tetrodotoxin",
-        "TexasRed",
-        "toluidine blue",
-        "TopazFP",
-        "tungsten compound",
-        "turboRFP",
-        "TurboYFP",
-        "uranium compound",
-        "uranyl salt",
-        "VenusFP",
-        "visualization by chemical attribute",
-        "visualization of contiguous regions",
-        "vizualization of label conjugated to probe",
-        "wheat germ agglutinin",
-        "wtEOSFP",
-        "wtKIikGR",
-        "X-Rhodamine",
-        "X-rhodamine RNA fill",
-        "Yellow fluorescent protein from Aequorea",
-        "Yellow fluorescent proteins from Anthozoa",
-        "YO-PRO-1",
-        "yPet",
-        "ZsGreenFP",
-        "ZsYellowFP"
+        "Alexa Fluor 660",
+        "Alexa Fluor 680",
+        "Alexa Fluor 700",
+        "Alexa Fluor 750",
+        "Alexa Fluor 790",
+        "Alexa Fluor 810",
+        "Alexa Fluor 840",
+        "Alexa Fluor 900",
+        "Alexa Fluor 1000",
+        "Alexa Fluor 1100",
+        "Alexa Fluor 1200",
+        "Alexa Fluor 1300",
+        "Alexa Fluor 1400",
+        "Alexa Fluor 1500",
+        "Alexa Fluor 1600",
+        "Alexa Fluor 1700",
+        "Alexa Fluor 1800",
+        "Alexa Fluor 1900",
+        "Alexa Fluor 2000",
+        "Alexa Fluor 2100",
+        "Alexa Fluor 2200",
+        "Alexa Fluor 2300",
+        "Alexa Fluor 2400",
+        "Alexa Fluor 2500",
+        "Alexa Fluor 2600",
+        "Alexa Fluor 2700",
+        "Alexa Fluor 2800",
+        "Alexa Fluor 2900",
+        "Alexa Fluor 3000",
+        "Alexa Fluor 3100",
+        "Alexa Fluor 3200",
+        "Alexa Fluor 3300",
+        "Alexa Fluor 3400",
+        "Alexa Fluor 3500",
+        "Alexa Fluor 3600",
+        "Alexa Fluor 3700",
+        "Alexa Fluor 3800",
+        "Alexa Fluor 3900",
+        "Alexa Fluor 4000",
+        "Alexa Fluor 4100",
+        "Alexa Fluor 4200",
+        "Alexa Fluor 4300",
+        "Alexa Fluor 4400",
+        "Alexa Fluor 4500",
+        "Alexa Fluor 4600",
+        "Alexa Fluor 4700",
+        "Alexa Fluor 4800",
+        "Alexa Fluor 4900",
+        "Alexa Fluor 5000",
+        "Alexa Fluor 5100",
+        "Alexa Fluor 5200",
+        "Alexa Fluor 5300",
+        "Alexa Fluor 5400",
+        "Alexa Fluor 5500",
+        "Alexa Fluor 5600",
+        "Alexa Fluor 5700",
+        "Alexa Fluor 5800",
+        "Alexa Fluor 5900",
+        "Alexa Fluor 6000",
+        "Alexa Fluor 6100",
+        "Alexa Fluor 6200",
+        "Alexa Fluor 6300",
+        "Alexa Fluor 6400",
+        "Alexa Fluor 6500",
+        "Alexa Fluor 6600",
+        "Alexa Fluor 6700",
+        "Alexa Fluor 6800",
+        "Alexa Fluor 6900",
+        "Alexa Fluor 7000",
+        "Alexa Fluor 7100",
+        "Alexa Fluor 7200",
+        "Alexa Fluor 7300",
+        "Alexa Fluor 7400",
+        "Alexa Fluor 7500",
+        "Alexa Fluor 7600",
+        "Alexa Fluor 7700",
+        "Alexa Fluor 7800",
+        "Alexa Fluor 7900",
+        "Alexa Fluor 8000",
+        "Alexa Fluor 8100",
+        "Alexa Fluor 8200",
+        "Alexa Fluor 8300",
+        "Alexa Fluor 8400",
+        "Alexa Fluor 8500",
+        "Alexa Fluor 8600",
+        "Alexa Fluor 8700",
+        "Alexa Fluor 8800",
+        "Alexa Fluor 8900",
+        "Alexa Fluor 9000",
+        "Alexa Fluor 9100",
+        "Alexa Fluor 9200",
+        "Alexa Fluor 9300",
+        "Alexa Fluor 9400",
+        "Alexa Fluor 9500",
+        "Alexa Fluor 9600",
+        "Alexa Fluor 9700",
+        "Alexa Fluor 9800",
+        "Alexa Fluor 9900",
+        "Alexa Fluor 10000",
+        "ATP",
+        "BODIPY FL",
+        "BODIPY TMR",
+        "BODIPY TR",
+        "BODIPY 505/515",
+        "BODIPY 558/568",
+        "BODIPY 564/570",
+        "BODIPY 581/591",
+        "BODIPY 630/650",
+        "BODIPY 650/665",
+        "BODIPY 665/676",
+        "BODIPY 693/712",
+        "BODIPY 500/510",
+        "BODIPY 530/550",
+        "BODIPY 540/570",
+        "BODIPY 560/580",
+        "BODIPY 570/580",
+        "BODIPY 580/610",
+        "BODIPY 620/630",
+        "BODIPY 650/670",
+        "BODIPY 670/690",
+        "BODIPY 690/720",
+        "BODIPY 720/740",
+        "BODIPY 740/760",
+        "BODIPY 760/780",
+        "BODIPY 780/800",
+        "BODIPY 800/820",
+        "BODIPY 820/840",
+        "BODIPY 840/860",
+        "BODIPY 860/880",
+        "BODIPY 880/900",
+        "BODIPY 900/920",
+        "BODIPY 920/940",
+        "BODIPY 940/960",
+        "BODIPY 960/980",
+        "BODIPY 980/1000",
+        "BODIPY 1000/1020",
+        "BODIPY 1020/1040",
+        "BODIPY 1040/1060",
+        "BODIPY 1060/1080",
+        "BODIPY 1080/1100",
+        "BODIPY 1100/1120",
+        "BODIPY 1120/1140",
+        "BODIPY 1140/1160",
+        "BODIPY 1160/1180",
+        "BODIPY 1180/1200",
+        "BODIPY 1200/1220",
+        "BODIPY 1220/1240",
+        "BODIPY 1240/1260",
+        "BODIPY 1260/1280",
+        "BODIPY 1280/1300",
+        "BODIPY 1300/1320",
+        "BODIPY 1320/1340",
+        "BODIPY 1340/1360",
+        "BODIPY 1360/1380",
+        "BODIPY 1380/1400",
+        "BODIPY 1400/1420",
+        "BODIPY 1420/1440",
+        "BODIPY 1440/1460",
+        "BODIPY 1460/1480",
+        "BODIPY 1480/1500",
+        "BODIPY 1500/1520",
+        "BODIPY 1520/1540",
+        "BODIPY 1540/1560",
+        "BODIPY 1560/1580",
+        "BODIPY 1580/1600",
+        "BODIPY 1600/1620",
+        "BODIPY 1620/1640",
+        "BODIPY 1640/1660",
+        "BODIPY 1660/1680",
+        "BODIPY 1680/1700",
+        "BODIPY 1700/1720",
+        "BODIPY 1720/1740",
+        "BODIPY 1740/1760",
+        "BODIPY 1760/1780",
+        "BODIPY 1780/1800",
+        "BODIPY 1800/1820",
+        "BODIPY 1820/1840",
+        "BODIPY 1840/1860",
+        "BODIPY 1860/1880",
+        "BODIPY 1880/1900",
+        "BODIPY 1900/1920",
+        "BODIPY 1920/1940",
+        "BODIPY 1940/1960",
+        "BODIPY 1960/1980",
+        "BODIPY 1980/2000",
+        "BODIPY 2000/2020",
+        "BODIPY 2020/2040",
+        "BODIPY 2040/2060",
+        "BODIPY 2060/2080",
+        "BODIPY 2080/2100",
+        "BODIPY 2100/2120",
+        "BODIPY 2120/2140",
+        "BODIPY 2140/2160",
+        "BODIPY 2160/2180",
+        "BODIPY 2180/2200",
+        "BODIPY 2200/2220",
+        "BODIPY 2220/2240",
+        "BODIPY 2240/2260",
+        "BODIPY 2260/2280",
+        "BODIPY 2280/2300",
+        "BODIPY 2300/2320",
+        "BODIPY 2320/2340",
+        "BODIPY 2340/2360",
+        "BODIPY 2360/2380",
+        "BODIPY 2380/2400",
+        "BODIPY 2400/2420",
+        "BODIPY 2420/2440",
+        "BODIPY 2440/2460",
+        "BODIPY 2460/2480",
+        "BODIPY 2480/2500",
+        "BODIPY 2500/2520",
+        "BODIPY 2520/2540",
+        "BODIPY 2540/2560",
+        "BODIPY 2560/2580",
+        "BODIPY 2580/2600",
+        "BODIPY 2600/2620",
+        "BODIPY 2620/2640",
+        "BODIPY 2640/2660",
+        "BODIPY 2660/2680",
+        "BODIPY 2680/2700",
+        "BODIPY 2700/2720",
+        "BODIPY 2720/2740",
+        "BODIPY 2740/2760",
+        "BODIPY 2760/2780",
+        "BODIPY 2780/2800",
+        "BODIPY 2800/2820",
+        "BODIPY 2820/2840",
+        "BODIPY 2840/2860",
+        "BODIPY 2860/2880",
+        "BODIPY 2880/2900",
+        "BODIPY 2900/2920",
+        "BODIPY 2920/2940",
+        "BODIPY 2940/2960",
+        "BODIPY 2960/2980",
+        "BODIPY 2980/3000",
+        "BODIPY 3000/3020",
+        "BODIPY 3020/3040",
+        "BODIPY 3040/3060",
+        "BODIPY 3060/3080",
+        "BODIPY 3080/3100",
+        "BODIPY 3100/3120",
+        "BODIPY 3120/3140",
+        "BODIPY 3140/3160",
+        "BODIPY 3160/3180",
+        "BODIPY 3180/3200",
+        "BODIPY 3200/3220",
+        "BODIPY 3220/3240",
+        "BODIPY 3240/3260",
+        "BODIPY 3260/3280",
+        "BODIPY 3280/3300",
+        "BODIPY 3300/3320",
+        "BODIPY 3320/3340",
+        "BODIPY 3340/3360",
+        "BODIPY 3360/3380",
+        "BODIPY 3380/3400",
+        "BODIPY 3400/3420",
+        "BODIPY 3420/3440",
+        "BODIPY 3440/3460",
+        "BODIPY 3460/3480",
+        "BODIPY 3480/3500",
+        "BODIPY 3500/3520",
+        "BODIPY 3520/3540",
+        "BODIPY 3540/3560",
+        "BODIPY 3560/3580",
+        "BODIPY 3580/3600",
+        "BODIPY 3600/3620",
+        "BODIPY 3620/3640",
+        "BODIPY 3640/3660",
+        "BODIPY 3660/3680",
+        "BODIPY 3680/3700",
+        "BODIPY 3700/3720",
+        "BODIPY 3720/3740",
+        "BODIPY 3740/3760",
+        "BODIPY 3760/3780",
+        "BODIPY 3780/3800",
+        "BODIPY 3800/3820",
+        "BODIPY 3820/3840",
+        "BODIPY 3840/3860",
+        "BODIPY 3860/3880",
+        "BODIPY 3880/3900",
+        "BODIPY 3900/3920",
+        "BODIPY 3920/3940",
+        "BODIPY 3940/3960",
+        "BODIPY 3960/3980",
+        "BODIPY 3980/4000"
       ]
     },
     "EFOStudyTypes": {
@@ -1010,8 +1183,8 @@
         "high content screen",
         "high content screen of cells in a gene deletion library",
         "high content screen of cells in treated with a compound library",
-        "high content screen of cells treated with library of siRNAs",
-        "other type used, described in Study Description"
+        "other type used, described in Assay Description",
+        "other type used, described in Assay Description "
       ]
     }
   }
