@@ -1,7 +1,7 @@
 {
   "$id": "https://example.org/schemas/lei_mihcsme",
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "title": "LEI-MIHCSME_userTemplate_v3",
+  "title": "MIHCSME Template for High Throughput Screening (HTS)",
   "version": "3",
   "type": "object",
   "required": [
@@ -13,7 +13,7 @@
   "properties": {
     "Template Information": {
       "type": "string",
-      "default": "Template Version: LEI-MIHCSME_userTemplate_v3\\nGenerated: Jan-20-2023\\nCreated by: RH".
+      "default": "Template Version: LEI-MIHCSME_userTemplate_v3\\nGenerated: Jan-20-2023\\nCreated by: RH",
       "readOnly": true,
       "format": "textarea"
     },
@@ -33,52 +33,52 @@
   "definitions": {
     "InvestigationInformationModule": {
       "additionalProperties": false,
-      "title": "InvestigationInformationModule",
+      "title": "Investigation Information Module",
       "type": "object",
       "properties": {
-        "DataOwner_First_Name": {
+        "Data Owner First Name": {
           "type": [
             "string",
             "null"
           ],
           "description": "First Name"
         },
-        "DataOwner_Middle_Name_s": {
+        "Data Owner Middle Name": {
           "type": [
             "string",
             "null"
           ],
           "description": "Middle Name(s) if any"
         },
-        "DataOwner_Last_Name": {
+        "Data Owner Last Name": {
           "type": [
             "string",
             "null"
           ],
           "description": "Last Name"
         },
-        "DataOwner_User_name": {
+        "Data Owner Username": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Institutional user name"
+          "description": "Institutional username"
         },
-        "DataOwner_Institute": {
+        "Data Owner Institute": {
           "type": [
             "string",
             "null"
           ],
           "description": "Institute level, eg. Universiteit Leiden, Faculty of Science, Institute of Biology"
         },
-        "DataOwner_E_Mail_Address": {
+        "Data Owner Email Address": {
           "type": [
             "string",
             "null"
           ],
           "description": "Institution email address"
         },
-        "DataOwner_ORCID_investigator": {
+        "Data Owner ORCID": {
           "type": [
             "string",
             "null"
@@ -86,23 +86,18 @@
           "format": "uri",
           "description": "orcid id as url, eg. https://orcid.org/0000-0002-3704-3675"
         },
-        "DataCollaborator_ORCID_Data_Collaborator": {
+        "Data Collaborator ORCID": {
           "type": [
-            "string",
+            "array",
             "null"
           ],
+          "items": {
+            "type": "string"
+          },
           "format": "uri",
-          "description": "ORCID is of collaborator with experimental, collection or analysis part of this investigation"
+          "description": "orcid id of collaborator in experimental, collection or analysis part of this investigation"
         },
-        "DataCollaborator_ORCID_Data_Collaborator_2": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "uri",
-          "description": "ORCID is of collaborator with experimental, collection or analysis part of this investigation"
-        },
-        "InvestigationInformation_Project_ID": {
+        "Investigation Information Project ID": {
           "type": [
             "string",
             "null"
@@ -113,31 +108,31 @@
     },
     "StudyInformationModule": {
       "additionalProperties": false,
-      "title": "StudyInformationModule",
+      "title": "Study Information Module",
       "type": "object",
       "properties": {
-        "Study_Study_Title": {
+        "Study Title": {
           "type": [
             "string",
             "null"
           ],
           "description": "Manuscript/chapter/publication/paragraph title describing purpose or intention for one or multiple assays (screens/experiments)"
         },
-        "Study_Study_internal_ID": {
+        "Study Internal ID": {
           "type": [
             "string",
             "null"
           ],
           "description": "Study ID, linked to ELN or lab journal"
         },
-        "Study_Study_Description": {
+        "Study Description": {
           "type": [
             "string",
             "null"
           ],
           "description": "Description of study with additional unstructured information about this study possibly not covered elsewhere in this template."
         },
-        "Study_Study_Key_Words": {
+        "Study Keywords": {
           "type": [
             "array",
             "null"
@@ -145,30 +140,30 @@
           "items": {
             "type": "string"
           },
-          "description": "List of key words associated with your study (EFO-terms). Examples: FDA approved drugs, Kinase inhibitors, DNA damage response, Unfolded protein response, Oxidative stress response, Inflammatory signaling, chemical similarity"
+          "description": "List of keywords associated with your study (EFO-terms). Examples: FDA approved drugs, Kinase inhibitors, DNA damage response, Unfolded protein response, Oxidative stress response, Inflammatory signaling, chemical similarity"
         },
-        "Biosample_Biosample_Taxon": {
+        "Biosample Taxon": {
           "type": [
             "string",
             "null"
           ],
           "description": "NCBI-taxon id, human = NCBITAXON:9606;"
         },
-        "Biosample_Biosample_description": {
+        "Biosample description": {
           "type": [
             "string",
             "null"
           ],
           "description": "Description of biosample genotype; Additional unstructured information about organisms used in this experiment."
         },
-        "Biosample_Biosample_Organism": {
+        "Biosample Organism": {
           "type": [
             "string",
             "null"
           ],
           "description": "Which organism is your cell lines or tissue from. Examples: Human or mouse"
         },
-        "Biosample_Number_of_cell_lines_used": {
+        "Biosample Number of cell lines used": {
           "type": [
             "integer",
             "null"
@@ -176,70 +171,70 @@
           "minimum": 0,
           "description": "In case multiple cell lines are used indicate here"
         },
-        "Library_Library_File_Name": {
+        "Library File Name": {
           "type": [
             "string",
             "null"
           ],
           "description": "Library file info"
         },
-        "Library_Library_File_Format": {
+        "Library File Format": {
           "type": [
             "string",
             "null"
           ],
           "description": "Library file info"
         },
-        "Library_Library_Type": {
+        "Library Type": {
           "type": [
             "string",
             "null"
           ],
           "description": "Library file info"
         },
-        "Library_Library_Manufacturer": {
+        "Library Manufacturer": {
           "type": [
             "string",
             "null"
           ],
           "description": "Library file info"
         },
-        "Library_Library_Version": {
+        "Library Version": {
           "type": [
             "string",
             "null"
           ],
           "description": "Library file info"
         },
-        "Library_Library_Experimental_Conditions": {
+        "Library Experimental Conditions": {
           "type": [
             "string",
             "null"
           ],
           "description": "Any experimental conditions some cells were grown or treated before experiment; list conditions with comma."
         },
-        "Library_Quality_Control_Description": {
+        "Library Quality Control Description": {
           "type": [
             "string",
             "null"
           ],
           "description": "A brief description of the kind of quality control performed on your library"
         },
-        "Library_Quality_Control_Result": {
+        "Library Quality Control Result": {
           "type": [
             "string",
             "null"
           ],
           "description": "Quality control result information"
         },
-        "Library_Reference_Publication": {
+        "Library Reference Publication": {
           "type": [
             "string",
             "null"
           ],
           "description": "If library is described in publication add here reference"
         },
-        "Library_Library_URL": {
+        "Library URL": {
           "type": [
             "string",
             "null"
@@ -247,14 +242,14 @@
           "format": "uri",
           "description": "URL to library publication, reference or provider"
         },
-        "Library_Library_description": {
+        "Library description": {
           "type": [
             "string",
             "null"
           ],
           "description": "Library description, eg. chemical library of 10.000 kinase inhibitors"
         },
-        "Study_Study_External_URL": {
+        "Study External URL": {
           "type": [
             "string",
             "null"
@@ -262,7 +257,7 @@
           "format": "uri",
           "description": "ELN or any other external url link to this study."
         },
-        "Study_Study_data_URL": {
+        "Study data URL": {
           "type": [
             "string",
             "null"
@@ -274,31 +269,31 @@
     },
     "AssayInformationModule": {
       "additionalProperties": false,
-      "title": "AssayInformationModule",
+      "title": "Assay Information Module",
       "type": "object",
       "properties": {
-        "Assay_Assay_Title": {
+        "Assay Title": {
           "type": [
             "string",
             "null"
           ],
           "description": "Screen name"
         },
-        "Assay_Assay_internal_ID": {
+        "Assay internal ID": {
           "type": [
             "string",
             "null"
           ],
           "description": "Experimental ID, e.g. aMV-010, linked to ELN or labjournal"
         },
-        "Assay_Assay_Description": {
+        "Assay Description": {
           "type": [
             "string",
             "null"
           ],
           "description": "Description of screen plus additional unstructured information about screen not covered elsewhere. Stages of HCS: either primary screen, secondary screen or validation screen. EFO terms"
         },
-        "Assay_Assay_number_of_biological_replicates": {
+        "Assay number of biological replicates": {
           "type": [
             "integer",
             "null"
@@ -306,7 +301,7 @@
           "minimum": 0,
           "description": "Total number of biol. Repl."
         },
-        "Assay_Number_of_plates": {
+        "Assay Number of plates": {
           "type": [
             "integer",
             "null"
@@ -314,15 +309,15 @@
           "minimum": 0,
           "description": "Total number of plates, n-plates"
         },
-        "Assay_Assay_Technology_Type": {
+        "Assay Technology Type": {
           "$ref": "#/definitions/FBBIImagingMethods",
           "description": "Imaging method, Fbbi terms."
         },
-        "Assay_Assay_Type": {
+        "Assay Type": {
           "$ref": "#/definitions/EFOAssayTypes",
           "description": "List of options: sub types of HCS e.g. Gene Knock down, RNAi, compount,  EFO terms"
         },
-        "Assay_Assay_External_URL": {
+        "Assay External URL": {
           "type": [
             "string",
             "null"
@@ -330,7 +325,7 @@
           "format": "uri",
           "description": "ELN or any other external url link to this screen."
         },
-        "Assay_Assay_data_URL": {
+        "Assay data URL": {
           "type": [
             "string",
             "null"
@@ -338,35 +333,35 @@
           "format": "uri",
           "description": "OMERO url link to this screen."
         },
-        "AssayComponent_Imaging_protocol": {
+        "Assay Component: Imaging protocol": {
           "type": [
             "string",
             "null"
           ],
           "description": "Url to protocols.io or protocols in ELN, at least one protocol should be described"
         },
-        "AssayComponent_Sample_preparation_protocol": {
+        "Assay Component: Sample preparation protocol": {
           "type": [
             "string",
             "null"
           ],
           "description": "Sample preparation method (Formaldahude (PFA) fixation / live cell imaging / staining etc."
         },
-        "Biosample_Cell_lines_storage_location": {
+        "Biosample: Cell lines storage location": {
           "type": [
             "string",
             "null"
           ],
           "description": "Storage location according to Database used or other info"
         },
-        "Biosample_Cell_lines_clone_number": {
+        "Biosample: Cell lines clone number": {
           "type": [
             "string",
             "null"
           ],
           "description": "Storage location DB info"
         },
-        "Biosample_Cell_lines_Passage_number": {
+        "Biosample: Cell lines Passage number": {
           "type": [
             "integer",
             "null"
@@ -374,7 +369,7 @@
           "minimum": 0,
           "description": "Passage number of your cells. In case different passage numbers used, indicate in this field by list separated with comma."
         },
-        "ImageData_Image_number_of_pixelsX": {
+        "Image Data: Image number of pixels X": {
           "type": [
             "integer",
             "null"
@@ -382,7 +377,7 @@
           "minimum": 0,
           "description": "Indicate number of pixels in x in images"
         },
-        "ImageData_Image_number_of_pixelsY": {
+        "Image Data: Image number of pixels Y": {
           "type": [
             "integer",
             "null"
@@ -390,7 +385,7 @@
           "minimum": 0,
           "description": "Indicate number of pixels in y in images"
         },
-        "ImageData_Image_number_of_z_stacks": {
+        "Image Data: Image number of z stacks": {
           "type": [
             "integer",
             "null"
@@ -398,7 +393,7 @@
           "minimum": 0,
           "description": "Indicate number z stacks in image, single image has z stack as 1"
         },
-        "ImageData_Image_number_of_channels": {
+        "Image Data: Image number of channels": {
           "type": [
             "integer",
             "null"
@@ -406,7 +401,7 @@
           "minimum": 0,
           "description": "Indicate number of channels in your image, single image has 1 channel"
         },
-        "ImageData_Image_number_of_timepoints": {
+        "Image Data: Image number of timepoints": {
           "type": [
             "integer",
             "null"
@@ -414,7 +409,7 @@
           "minimum": 0,
           "description": "Indicate number of time point(s) in your image"
         },
-        "ImageData_Image_sites_per_well": {
+        "Image Data: Image sites per well": {
           "type": [
             "integer",
             "null"
@@ -422,7 +417,7 @@
           "minimum": 0,
           "description": "Number of fields, numeric value"
         },
-        "ImageData_Image_bit_depth": {
+        "Image Data: Image bit depth": {
           "type": [
             "integer",
             "null"
@@ -430,7 +425,7 @@
           "minimum": 0,
           "description": "Image Bit depth, typically 16"
         },
-        "ImageData_Image_objective_magnification": {
+        "Image Data: Image objective magnification": {
           "type": [
             "integer",
             "null"
@@ -438,42 +433,42 @@
           "minimum": 0,
           "description": "Objective magnification (e.g. 10, 20, 40, 60)"
         },
-        "ImageData_Image_objective_NA": {
+        "Image Data: Image objective": {
           "type": [
             "string",
             "null"
           ],
           "description": "Objective numerical aperture, numeric value"
         },
-        "ImageData_Image_pixel_size_x_um": {
+        "Image Data: Image pixel size x um": {
           "type": [
             "string",
             "null"
           ],
           "description": "Pixel size x (um)"
         },
-        "ImageData_Image_pixel_size_y_um": {
+        "Image Data: Image pixel size y um": {
           "type": [
             "string",
             "null"
           ],
           "description": "Pixel size y (um)"
         },
-        "ImageData_Image_pixel_size_z_um": {
+        "Image Data: Image pixel size z um": {
           "type": [
             "string",
             "null"
           ],
           "description": "Pixel size z (um)"
         },
-        "ImageData_Image_format": {
+        "Image Data: Image format": {
           "type": [
             "string",
             "null"
           ],
           "description": "OMERO format name or original image format"
         },
-        "ImageData_Image_channel_names": {
+        "Image Data: Image channel names": {
           "type": [
             "array",
             "null"
@@ -483,245 +478,245 @@
           },
           "description": "Channel names, list separated by comma"
         },
-        "ImageData_Image_channel_wavelengths_nm": {
+        "Image Data: Image channel wavelengths nm": {
           "type": [
             "string",
             "null"
           ],
           "description": "Channel wavelengths in nm. If multiple channels used: list values separated by comma"
         },
-        "ImageData_Image_exposure_time_ms": {
+        "Image Data: Image exposure time ms": {
           "type": [
             "string",
             "null"
           ],
           "description": "Exposure time in ms. If multiple channels used: list values separated by comma"
         },
-        "ImageData_Image_laser_power": {
+        "Image Data: Image laser power": {
           "type": [
             "string",
             "null"
           ],
           "description": "Laser power. If multiple channels used: list values separated by comma"
         },
-        "ImageData_Image_acquisition_software": {
+        "Image Data: Image acquisition software": {
           "type": [
             "string",
             "null"
           ],
           "description": "Acquisition software and version"
         },
-        "ImageData_Image_microscope_name": {
+        "Image Data: Image microscope name": {
           "type": [
             "string",
             "null"
           ],
           "description": "Microscope name (e.g. Opera Phenix, InCell 6000)"
         },
-        "ImageData_Image_microscope_manufacturer": {
+        "Image Data:  Image microscope manufacturer": {
           "type": [
             "string",
             "null"
           ],
           "description": "Microscope manufacturer"
         },
-        "ImageData_Image_microscope_model": {
+        "Image Data: Image microscope model": {
           "type": [
             "string",
             "null"
           ],
           "description": "Microscope model"
         },
-        "ImageData_Image_microscope_serial_number": {
+        "Image Data: Image microscope serial number": {
           "type": [
             "string",
             "null"
           ],
           "description": "Microscope serial number"
         },
-        "ImageData_Image_microscope_firmware_version": {
+        "Image Data: Image microscope firmware version": {
           "type": [
             "string",
             "null"
           ],
           "description": "Firmware version"
         },
-        "ImageData_Image_camera_name": {
+        "Image Data: Image camera name": {
           "type": [
             "string",
             "null"
           ],
           "description": "Camera name"
         },
-        "ImageData_Image_camera_manufacturer": {
+        "Image Data: Image camera manufacturer": {
           "type": [
             "string",
             "null"
           ],
           "description": "Camera manufacturer"
         },
-        "ImageData_Image_camera_model": {
+        "Image Data: Image camera model": {
           "type": [
             "string",
             "null"
           ],
           "description": "Camera model"
         },
-        "ImageData_Image_camera_serial_number": {
+        "Image Data: Image camera serial number": {
           "type": [
             "string",
             "null"
           ],
           "description": "Camera serial number"
         },
-        "ImageData_Image_camera_firmware_version": {
+        "Image Data: Image camera firmware version": {
           "type": [
             "string",
             "null"
           ],
           "description": "Camera firmware version"
         },
-        "ImageData_Image_illumination_source": {
+        "Image Data: Image illumination source": {
           "type": [
             "string",
             "null"
           ],
           "description": "Illumination source"
         },
-        "ImageData_Image_illumination_source_manufacturer": {
+        "Image Data: Image illumination source manufacturer": {
           "type": [
             "string",
             "null"
           ],
           "description": "Illumination source manufacturer"
         },
-        "ImageData_Image_illumination_source_model": {
+        "Image Data: Image illumination source model": {
           "type": [
             "string",
             "null"
           ],
           "description": "Illumination source model"
         },
-        "ImageData_Image_illumination_source_serial_number": {
+        "Image Data:  Image illumination source serial number": {
           "type": [
             "string",
             "null"
           ],
           "description": "Illumination source serial number"
         },
-        "ImageData_Image_illumination_source_firmware_version": {
+        "Image Data: Image illumination source firmware version": {
           "type": [
             "string",
             "null"
           ],
           "description": "Illumination source firmware version"
         },
-        "ImageData_Image_filter_set": {
+        "Image Data: Image filter set": {
           "type": [
             "string",
             "null"
           ],
           "description": "Filter set"
         },
-        "ImageData_Image_filter_set_manufacturer": {
+        "Image Data: Image filter set manufacturer": {
           "type": [
             "string",
             "null"
           ],
           "description": "Filter set manufacturer"
         },
-        "ImageData_Image_filter_set_model": {
+        "Image Data: Image filter set model": {
           "type": [
             "string",
             "null"
           ],
           "description": "Filter set model"
         },
-        "ImageData_Image_filter_set_serial_number": {
+        "Image Data: Image filter set serial number": {
           "type": [
             "string",
             "null"
           ],
           "description": "Filter set serial number"
         },
-        "ImageData_Image_filter_set_firmware_version": {
+        "Image Data: Image filter set firmware version": {
           "type": [
             "string",
             "null"
           ],
           "description": "Filter set firmware version"
         },
-        "ImageData_Image_stage_name": {
+        "Image Data: Image stage name": {
           "type": [
             "string",
             "null"
           ],
           "description": "Stage name"
         },
-        "ImageData_Image_stage_manufacturer": {
+        "Image Data: Image stage manufacturer": {
           "type": [
             "string",
             "null"
           ],
           "description": "Stage manufacturer"
         },
-        "ImageData_Image_stage_model": {
+        "Image Data: Image stage model": {
           "type": [
             "string",
             "null"
           ],
           "description": "Stage model"
         },
-        "ImageData_Image_stage_serial_number": {
+        "Image Data: Image stage serial number": {
           "type": [
             "string",
             "null"
           ],
           "description": "Stage serial number"
         },
-        "ImageData_Image_stage_firmware_version": {
+        "Image Data: Image stage firmware version": {
           "type": [
             "string",
             "null"
           ],
           "description": "Stage firmware version"
         },
-        "ImageData_Image_environmental_control": {
+        "Image Data: Image environmental control": {
           "type": [
             "string",
             "null"
           ],
           "description": "Environmental control used in imaging"
         },
-        "ImageData_Image_environmental_control_manufacturer": {
+        "Image Data: Image environmental control manufacturer": {
           "type": [
             "string",
             "null"
           ],
           "description": "Environmental control manufacturer"
         },
-        "ImageData_Image_environmental_control_model": {
+        "Image Data: Image environmental control model": {
           "type": [
             "string",
             "null"
           ],
           "description": "Environmental control model"
         },
-        "ImageData_Image_environmental_control_serial_number": {
+        "Image Data: Image environmental control serial number": {
           "type": [
             "string",
             "null"
           ],
           "description": "Environmental control serial number"
         },
-        "ImageData_Image_environmental_control_firmware_version": {
+        "Image Data: Image environmental control firmware version": {
           "type": [
             "string",
             "null"
           ],
           "description": "Environmental control firmware version"
         },
-        "ImageData_Image_Visualization_Method": {
+        "Image Data: Image Visualization Method": {
           "type": [
             "string",
             "null"
@@ -732,7 +727,7 @@
     },
     "AssayConditionsTable": {
       "additionalProperties": false,
-      "title": "AssayConditionsTable",
+      "title": "Assay Conditions Table",
       "description": "List of each well and plate containing entity, dose and other characteristics required for your study.",
       "type": [
         "array",
@@ -778,21 +773,21 @@
             ],
             "description": "Unit value."
           },
-          "CellLine": {
+          "Cell Line": {
             "type": [
               "string",
               "null"
             ],
             "description": "CellLine value."
           },
-          "TimeTreatment": {
+          "Time Treatment": {
             "type": [
               "string",
               "null"
             ],
             "description": "TimeTreatment value."
           },
-          "RepID": {
+          "Rep ID": {
             "type": [
               "string",
               "null"
@@ -803,7 +798,7 @@
       }
     },
     "FBBIImagingMethods": {
-      "title": "FBBIImagingMethods",
+      "title": "FBBI Imaging Methods",
       "type": "string",
       "enum": [
         "microscopy",
@@ -1165,7 +1160,7 @@
       ]
     },
     "EFOStudyTypes": {
-      "title": "EFOStudyTypes",
+      "title": "EFO Study Types",
       "type": "string",
       "enum": [
         "high content analysis of cells",
@@ -1174,7 +1169,7 @@
       ]
     },
     "EFOAssayTypes": {
-      "title": "EFOAssayTypes",
+      "title": "EFO Assay Types",
       "type": "string",
       "enum": [
         "high content analysis of cells",
